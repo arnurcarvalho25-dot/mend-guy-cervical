@@ -181,8 +181,12 @@ refreshVisualPanel();
   const gltf=await new GLTFLoader().loadAsync(new URL('head.glb',document.baseURI).href);
   const use=g=>{g.traverse(o=>{if(o.isMesh){o.material=new THREE.MeshStandardMaterial({color:0xbfc4c6,roughness:.55,metalness:0})}});pivot.clear();pivot.add(g)};
   use(gltf.scene);
-  // modelo pessoal: lido só no aparelho, nunca enviado nem publicado
-  $('headFile').onchange=async ev=>{const f=ev.target.files[0];ev.target.value='';if(!f)return;try{use((await new GLTFLoader().parseAsync(await f.arrayBuffer(),'')).scene);label.textContent='Cabeça 3D · '+f.name}catch(err){label.textContent='Modelo inválido: '+err.message}};
+  // modelo pessoal: fica só neste aparelho (IndexedDB), nunca é enviado nem publicado
+  const db=()=>new Promise((ok,no)=>{const r=indexedDB.open('mendguy3d',1);r.onupgradeneeded=()=>r.result.createObjectStore('m');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+  const store=async(mode,fn)=>{const t=(await db()).transaction('m',mode),q=fn(t.objectStore('m'));return new Promise((ok,no)=>{t.oncomplete=()=>ok(q.result);t.onerror=()=>no(t.error)})};
+  const usePersonal=async buf=>use((await new GLTFLoader().parseAsync(buf,'')).scene);
+  try{const saved=await store('readonly',s=>s.get('head'));if(saved){await usePersonal(saved);label.textContent='Cabeça 3D · modelo pessoal'}}catch{}
+  $('headFile').onchange=async ev=>{const f=ev.target.files[0];ev.target.value='';if(!f)return;try{const buf=await f.arrayBuffer();await usePersonal(buf.slice(0));label.textContent='Cabeça 3D · '+f.name;try{await store('readwrite',s=>s.put(buf,'head'))}catch{}}catch(err){label.textContent='Modelo inválido: '+err.message}};
   const size=()=>{const w=box.clientWidth;renderer.setSize(w,w,false)};new ResizeObserver(size).observe(box);size();
   const target=new THREE.Quaternion(),e=new THREE.Euler(0,0,0,'YXZ'),R=Math.PI/180;
   const raw=k=>angles[k]*($({rotation:'invRotation',tilt:'invTilt',flexion:'invFlexion'}[k]).checked?-1:1);
