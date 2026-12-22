@@ -1,5 +1,5 @@
 // Offline: arquivos do app = rede primeiro; bibliotecas e modelos com versão fixa no endereço = cache primeiro.
-const CACHE='cervical-v1',LOCAL=['./','manifest.webmanifest','head.glb','icon-192.png'];
+const CACHE='cervical-v2',LOCAL=['./','manifest.webmanifest','head.glb','icon-192.png'];
 const T='https://cdn.jsdelivr.net/npm/three@0.160.0/',THREE=[T+'build/three.module.js',T+'examples/jsm/loaders/GLTFLoader.js',T+'examples/jsm/utils/BufferGeometryUtils.js'];
 const PINNED=['cdn.jsdelivr.net','storage.googleapis.com'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(LOCAL).then(()=>c.addAll(THREE).catch(()=>{}))).then(()=>self.skipWaiting())));

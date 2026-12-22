@@ -22,4 +22,4 @@ App web que **estima** a orientação da cabeça pela câmera (rotação, inclin
 Uma cabeça só, imagem estática e luz ideal. Falta comparar com goniômetro ou CROM em pessoas.
 
 ## Arquivos
-`index.html` (app) · `sw.js` (offline) · `head.glb` (gerado por `blender/make_head.py`) · `test/check.mjs` (`node test/check.mjs`)
+`index.html` (app) · `sw.js` (offline) · `head.glb` (gerado por `blender/make_head.py` a partir da malha do [MakeHuman](https://github.com/makehumancommunity/makehuman), CC0) · `test/check.mjs` (`node test/check.mjs`)
