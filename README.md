@@ -21,5 +21,8 @@ App web que **estima** a orientação da cabeça pela câmera (rotação, inclin
 
 Uma cabeça só, imagem estática e luz ideal. Falta comparar com goniômetro ou CROM em pessoas.
 
+## APK
+`android/` embrulha o app num WebView, com modelos e bibliotecas dentro (não usa internet). `android/build.sh` compila sem Android Studio; o começo do arquivo diz o que instalar. A chave de assinatura não fica no repositório.
+
 ## Arquivos
 `index.html` (app) · `sw.js` (offline) · `head.glb` (gerado por `blender/make_head.py` a partir da malha do [MakeHuman](https://github.com/makehumancommunity/makehuman), CC0) · `test/check.mjs` (`node test/check.mjs`)
